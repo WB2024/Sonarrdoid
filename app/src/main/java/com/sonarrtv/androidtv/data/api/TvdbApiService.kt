@@ -37,6 +37,6 @@ interface TvdbApiService {
     @GET("genres")
     suspend fun getGenres(): TvdbGenresResponse
 
-    @GET("networks")
+    @GET("companies?companyType=network")
     suspend fun getNetworks(): TvdbNetworkListResponse
 }

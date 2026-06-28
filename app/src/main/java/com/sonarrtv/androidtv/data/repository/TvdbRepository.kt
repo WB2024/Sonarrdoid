@@ -22,7 +22,11 @@ class TvdbRepository(private val apiKey: String) {
 
     suspend fun getGenres() = api().getGenres().data
 
+    private val englishCountries = setOf("usa", "gbr", "aus", "can", "irl", "nzl")
+
     suspend fun getNetworks() = api().getNetworks().data
+        .filter { it.country?.lowercase() in englishCountries }
+        .sortedBy { it.name }
 
     suspend fun filterSeries(
         status: String? = null,

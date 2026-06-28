@@ -523,7 +523,7 @@ private fun ByNetworkMode(
     LaunchedEffect(Unit) {
         networksState = UiState.Loading
         networksState = try {
-            val networks = tvdbRepo.getNetworks().sortedBy { it.name }
+            val networks = tvdbRepo.getNetworks()
             UiState.Success(networks)
         } catch (e: CancellationException) {
             throw e

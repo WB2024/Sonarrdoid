@@ -41,7 +41,6 @@ data class TvdbNetwork(
     val id: Int = 0,
     val name: String = "",
     val slug: String = "",
-    val abbreviation: String = "",
     val country: String? = null
 )
 

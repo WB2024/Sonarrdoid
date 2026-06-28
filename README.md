@@ -17,13 +17,31 @@ A native Android TV client for [Sonarr](https://sonarr.tv/) — manage your TV s
 
 ## Features
 
-- **Series** — Browse your full library with poster art, network badges, and monitored status at a glance
+### Library Management
+- **Series** — Browse your full library with poster art, network badges, and monitored status at a glance. Filter and sort your collection.
 - **Series Detail** — Season/episode breakdown, file details, download queue progress, history, and interactive release search with one-click grab
 - **Calendar** — See upcoming and recently aired episodes in a date-based view
 - **Activity** — Live download queue with progress bars and full history log
 - **Wanted** — Missing and cut-off unmet episodes in one place
 - **Settings** — Quality profiles, indexers, download clients, root folders, media management, naming, tags, release profiles, import lists, notifications, and host config
 - **System** — Sonarr status, logs, scheduled tasks, and update management
+
+### Show Finder (TVDB-Powered Discovery)
+A fully-featured TV show discovery hub powered by The TV Database (TVDB) API, with 9 browsing modes:
+
+| Mode | Description |
+|---|---|
+| **Search** | Debounced title search across all TVDB series |
+| **Popular** | Top-rated shows by TVDB score, paged |
+| **Airing Now** | Currently airing (Continuing status) shows |
+| **New Shows** | Recently premiered shows, newest first |
+| **Ending** | Shows that have ended, sorted by last air date |
+| **Discover** | Filter by status (Any / Continuing / Ended) and sort order (Score / First Aired / Last Aired) then search |
+| **By Genre** | Pick a genre and browse all matching titles |
+| **By Network** | Browse English-speaking networks (US, UK, AU, CA) and explore their catalogues |
+| **Show Night** | Random show picker — pick a genre, spin for a suggestion, then add it straight to Sonarr |
+
+Each result card shows the TVDB poster, year, and a library badge if already in Sonarr. Tapping any show opens a full detail overlay with network, status, season/episode count, runtime, rating, genres, and direct **Add to Sonarr** or **View in Library** actions. Adding a show lets you choose quality profile, root folder, monitor mode, season folders, and search-on-add.
 
 ---
 
