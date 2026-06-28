@@ -28,6 +28,7 @@ data class NavEntry(
 
 val navEntries = listOf(
     NavEntry(Routes.SERIES, "Series", Icons.Default.Tv),
+    NavEntry(Routes.SHOW_FINDER, "Show Finder", Icons.Default.Explore),
     NavEntry(Routes.CALENDAR, "Calendar", Icons.Default.CalendarMonth),
     NavEntry(Routes.ACTIVITY, "Activity", Icons.Default.Download),
     NavEntry(Routes.WANTED, "Wanted", Icons.Default.Warning),
@@ -111,7 +112,7 @@ fun MainScreen(
                 .weight(1f)
                 .fillMaxHeight()
         ) {
-            MainNavHost(navController = innerNav, repo = repo)
+            MainNavHost(navController = innerNav, repo = repo, prefs = prefs)
         }
     }
 }

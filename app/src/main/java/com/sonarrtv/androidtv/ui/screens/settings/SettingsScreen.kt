@@ -34,7 +34,8 @@ val settingsEntries = listOf(
     SettingsEntry(Routes.SETTINGS_NOTIFICATIONS, "Notifications", "Alert and push notification connections", Icons.Default.Notifications),
     SettingsEntry(Routes.SETTINGS_TAGS, "Tags", "Manage tags for organizing content", Icons.Default.Label),
     SettingsEntry(Routes.SETTINGS_ROOT_FOLDERS, "Root Folders", "Manage TV library locations", Icons.Default.Storage),
-    SettingsEntry(Routes.SETTINGS_HOST, "General", "Host, URL, and authentication settings", Icons.Default.Settings)
+    SettingsEntry(Routes.SETTINGS_HOST, "General", "Host, URL, and authentication settings", Icons.Default.Settings),
+    SettingsEntry(Routes.SETTINGS_TVDB, "TVDB", "Configure TVDB API key for Show Finder", Icons.Default.Tv)
 )
 
 @Composable

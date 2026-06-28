@@ -10,8 +10,27 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.sonarrtv.androidtv.data.preferences.UserPreferences
 import com.sonarrtv.androidtv.data.repository.SonarrRepository
-import com.sonarrtv.androidtv.ui.screens.*
-import com.sonarrtv.androidtv.ui.screens.settings.*
+import com.sonarrtv.androidtv.ui.screens.MainScreen
+import com.sonarrtv.androidtv.ui.screens.SeriesScreen
+import com.sonarrtv.androidtv.ui.screens.SeriesDetailScreen
+import com.sonarrtv.androidtv.ui.screens.CalendarScreen
+import com.sonarrtv.androidtv.ui.screens.ActivityScreen
+import com.sonarrtv.androidtv.ui.screens.WantedScreen
+import com.sonarrtv.androidtv.ui.screens.SetupScreen
+import com.sonarrtv.androidtv.ui.screens.SystemScreen
+import com.sonarrtv.androidtv.ui.screens.ShowFinderScreen
+import com.sonarrtv.androidtv.ui.screens.settings.SettingsScreen
+import com.sonarrtv.androidtv.ui.screens.settings.QualityProfilesScreen
+import com.sonarrtv.androidtv.ui.screens.settings.IndexersScreen
+import com.sonarrtv.androidtv.ui.screens.settings.DownloadClientsScreen
+import com.sonarrtv.androidtv.ui.screens.settings.NotificationsScreen
+import com.sonarrtv.androidtv.ui.screens.settings.CustomFormatsScreen
+import com.sonarrtv.androidtv.ui.screens.settings.MediaManagementScreen
+import com.sonarrtv.androidtv.ui.screens.settings.NamingScreen
+import com.sonarrtv.androidtv.ui.screens.settings.TagsScreen
+import com.sonarrtv.androidtv.ui.screens.settings.RootFoldersScreen
+import com.sonarrtv.androidtv.ui.screens.settings.HostConfigScreen
+import com.sonarrtv.androidtv.ui.screens.settings.TvdbSettingsScreen
 
 object Routes {
     const val SETUP = "setup"
@@ -32,7 +51,9 @@ object Routes {
     const val SETTINGS_TAGS = "settings/tags"
     const val SETTINGS_ROOT_FOLDERS = "settings/root_folders"
     const val SETTINGS_HOST = "settings/host"
+    const val SETTINGS_TVDB = "settings/tvdb"
     const val SYSTEM = "system"
+    const val SHOW_FINDER = "show_finder"
 
     fun seriesDetail(seriesId: Int) = "series_detail/$seriesId"
 }
@@ -69,13 +90,17 @@ fun SonarrNavHost(prefs: UserPreferences) {
 @Composable
 fun MainNavHost(
     navController: NavHostController,
-    repo: SonarrRepository
+    repo: SonarrRepository,
+    prefs: UserPreferences
 ) {
     NavHost(navController = navController, startDestination = Routes.SERIES) {
         composable(Routes.SERIES) {
             SeriesScreen(repo = repo, onSeriesClick = { id ->
                 navController.navigate(Routes.seriesDetail(id))
             })
+        }
+        composable(Routes.SHOW_FINDER) {
+            ShowFinderScreen(repo = repo, prefs = prefs)
         }
         composable(
             route = Routes.SERIES_DETAIL,
@@ -131,6 +156,9 @@ fun MainNavHost(
         }
         composable(Routes.SETTINGS_HOST) {
             HostConfigScreen(repo = repo, onBack = { navController.popBackStack() })
+        }
+        composable(Routes.SETTINGS_TVDB) {
+            TvdbSettingsScreen(prefs = prefs, onBack = { navController.popBackStack() })
         }
         composable(Routes.SYSTEM) {
             SystemScreen(repo = repo)
